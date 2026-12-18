@@ -28,7 +28,7 @@
     id: p.id, cat: p.category, title: p.title, line: p.tagline || '', when: p.when, what: p.what, usp: p.why_different, result: p.result,
     stat: p.stat_value ? [p.stat_value, p.stat_label || ''] : null, features: p.features || [], stack: p.tools || [],
     builtWith: p.built_with || [], code: p.code_link, demo: p.demo_link, demoLabel: p.demo_label || 'Demo',
-    images: (p.images || []).filter(i => i[0]), pinned: !!p.pinned,
+    images: (p.images || []).filter(i => i[0]), pinned: !!p.pinned, pinRank: p.pin_rank ?? 1e9,
   }));
 
   /* profile */
@@ -39,7 +39,7 @@
   if (prof.also?.length) $('also').replaceChildren(...prof.also.map(a => el('div', {}, el('dt', { textContent: a.label }), el('dd', { textContent: a.text }))));
 
   // Show projects in category order so the spectrum, the page and Previous/Next all agree.
-  const ordered = CATEGORIES.flatMap(c => PROJECTS.filter(p => p.cat === c.id).sort((a, b) => b.pinned - a.pinned));
+  const ordered = CATEGORIES.flatMap(c => PROJECTS.filter(p => p.cat === c.id).sort((a, b) => b.pinned - a.pinned || (a.pinned && a.pinRank - b.pinRank)));
   const catName = id => CATEGORIES.find(c => c.id === id).name;
   // Charts and diagrams on white must not be cropped; photos, screenshots and drawings can be.
   const FIT = /^(qst|finetune|event-graph|house|fraud|invest|iv|needle-circuit)/;
@@ -116,7 +116,7 @@
     g.dataset.cat = id;
     $('projects').append(g);
   };
-  const pinned = ordered.filter(p => p.pinned);
+  const pinned = ordered.filter(p => p.pinned).sort((a, b) => a.pinRank - b.pinRank);
   if (pinned.length) group('pinned', 'Pinned', 'The projects I would show first.', pinned);
   for (const c of CATEGORIES) {
     const items = ordered.filter(q => q.cat === c.id);

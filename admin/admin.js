@@ -46,6 +46,7 @@
         if (!repo.permissions?.push) throw new Error('This token can read the repository but cannot save to it. Set Contents to Read and write.');
       }
       await loadData();
+      renumberPins();
       (remember ? localStorage : sessionStorage).setItem('gh-token', token);
       $('login').hidden = true; $('app').hidden = false;
       setStatus('Loaded the published version.');
@@ -87,24 +88,44 @@
     const ul = $('list'); ul.replaceChildren();
     const catName = id => data.categories.find(c => c.id === id)?.name || 'No category';
     const match = p => !query || (p.title + ' ' + p.tagline + ' ' + p.category).toLowerCase().includes(query);
-    const pinned = data.projects.filter(p => p.pinned && match(p));
-    if (pinned.length) { ul.append(el('li', { className: 'group-h', textContent: '★ Pinned' })); pinned.forEach(p => ul.append(item(p, false))); }
+    const pinned = pinnedList().filter(match);
+    if (pinned.length) { ul.append(el('li', { className: 'group-h', textContent: '★ Pinned (order on the site)' })); pinned.forEach(p => ul.append(item(p, 'pinned'))); }
     for (const c of [...data.categories, { id: '__none' }]) {
       const items = data.projects.filter(p => (c.id === '__none' ? !data.categories.some(k => k.id === p.category) : p.category === c.id) && match(p));
       if (!items.length) continue;
       ul.append(el('li', { className: 'group-h', textContent: c.id === '__none' ? 'No category' : catName(c.id) }));
-      items.forEach(p => ul.append(item(p, true)));
+      items.forEach(p => ul.append(item(p, 'category')));
     }
   }
-  function item(p, movable) {
+  /* pinned projects keep their own order, stored as pin_rank 1, 2, 3… */
+  const pinnedList = () => data.projects.filter(p => p.pinned).sort((a, b) => (a.pin_rank ?? 1e9) - (b.pin_rank ?? 1e9));
+  const renumberPins = () => { data.projects.forEach(p => { if (!p.pinned) delete p.pin_rank; }); pinnedList().forEach((p, i) => { p.pin_rank = i + 1; }); };
+  function setPinned(p, on) {
+    p.pinned = on;
+    if (on) p.pin_rank = 1e8; // newly pinned goes last
+    renumberPins(); touch(); renderList();
+  }
+  function item(p, where) {
     const li = el('li', { className: p === current ? 'on' : '' });
     const pin = el('button', { type: 'button', className: 'pin', textContent: p.pinned ? '★' : '☆', title: p.pinned ? 'Unpin' : 'Pin to the top of the site' });
     pin.setAttribute('aria-pressed', !!p.pinned); pin.setAttribute('aria-label', (p.pinned ? 'Unpin ' : 'Pin ') + p.title);
-    pin.onclick = () => { p.pinned = !p.pinned; touch(); renderList(); if (p === current) renderProject(); };
+    pin.onclick = () => { setPinned(p, !p.pinned); if (p === current) renderProject(); };
     const pick = el('button', { type: 'button', className: 'pick' + (p.show === false ? ' off' : '') }, p.title || '(no title)', el('span', { textContent: p.show === false ? 'Hidden' : (p.tagline || '').slice(0, 48) }));
     pick.onclick = () => { current = p; renderList(); renderProject(); };
     li.append(pin, pick);
-    if (movable) {
+    if (where === 'pinned') {
+      const peers = pinnedList();
+      const mv = (d, label, sym) => {
+        const b = el('button', { type: 'button', className: 'mv', textContent: sym, title: label + ' in Pinned' });
+        b.setAttribute('aria-label', label + ' in Pinned: ' + p.title);
+        const other = peers[peers.indexOf(p) + d];
+        b.disabled = !other;
+        b.onclick = () => { [p.pin_rank, other.pin_rank] = [other.pin_rank, p.pin_rank]; touch(); renderList(); };
+        return b;
+      };
+      li.append(mv(-1, 'Move up', '▲'), mv(1, 'Move down', '▼'));
+    }
+    if (where === 'category') {
       const peers = data.projects.filter(q => q.category === p.category);
       const mv = (d, label, sym) => {
         const b = el('button', { type: 'button', className: 'mv', textContent: sym, title: label });
@@ -147,7 +168,7 @@
     const flags = el('div', { className: 'flags' });
     for (const [k, t] of [['show', 'Show on the site'], ['pinned', '★ Pinned to the top']]) {
       const c = el('input', { type: 'checkbox', checked: k === 'show' ? p.show !== false : !!p.pinned });
-      c.onchange = () => { p[k] = c.checked; touch(); refreshList(); };
+      c.onchange = () => { if (k === 'pinned') setPinned(p, c.checked); else { p[k] = c.checked; touch(); refreshList(); } };
       flags.append(el('label', { className: 'check' }, c, t));
     }
     ed.append(flags);
