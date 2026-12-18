@@ -1,7 +1,7 @@
 {
  "profile": {
   "name": "Kishore S",
-  "intro": "I study Engineering Physics at IIT Roorkee and build AI systems, software and machines that move.",
+  "intro": "I study Engineering Physics at IIT Roorkee and build AI and software systems. ",
   "links": [
    {
     "label": "GitHub",
@@ -157,7 +157,7 @@
   {
    "id": "alphavision",
    "category": "dev",
-   "title": "AlphaVision AI",
+   "title": "Full-Stack Financial Forecasting & AI Analyst Platform",
    "tagline": "Stock forecasting that shows its uncertainty as well as its prediction.",
    "when": "2026",
    "what": "A full-stack equity analysis platform that combines GARCH and ARIMA with XGBoost, LightGBM, CatBoost and random forest forecasts over several horizons.",
@@ -195,11 +195,9 @@
     ]
    ],
    "built_with": [
-    "Antigravity",
-    "Claude",
-    "VS Code"
+    "Antigravity"
    ],
-   "code_link": "",
+   "code_link": "https://github.com/Kishore-iitr/Full-Stack-Financial-Forecasting-AI-Analyst-Platform",
    "demo_link": "",
    "demo_label": "",
    "images": [
@@ -209,7 +207,7 @@
     ]
    ],
    "show": true,
-   "pinned": false
+   "pinned": true
   },
   {
    "id": "ai-tutor",
@@ -349,7 +347,7 @@
   {
    "id": "flipkart-genie",
    "category": "ai",
-   "title": "Flipkart Genie",
+   "title": "Redefining an APP Experience Through Generative AI",
    "tagline": "Say what you want to achieve and get a complete, compatible cart.",
    "when": "May–June 2026, updated December 2026",
    "what": "A concept shopping assistant for a product challenge at IIT Roorkee. It turns goals such as “build a drone under ₹50,000”, or a recipe, into a full basket. Not affiliated with Flipkart.",
@@ -430,9 +428,7 @@
     ]
    ],
    "built_with": [
-    "Antigravity",
-    "Claude",
-    "VS Code"
+    "Antigravity"
    ],
    "code_link": "https://github.com/Kishore-iitr/Flipkart-Genie",
    "demo_link": "",
@@ -452,7 +448,7 @@
     ]
    ],
    "show": true,
-   "pinned": false
+   "pinned": true
   },
   {
    "id": "task-model-induction",
@@ -491,9 +487,7 @@
     ]
    ],
    "built_with": [
-    "Antigravity",
-    "Claude",
-    "VS Code"
+    "Antigravity"
    ],
    "code_link": "https://github.com/Kishore-iitr/I-m-besides-you",
    "demo_link": "",
@@ -510,14 +504,14 @@
   {
    "id": "corrective-rag",
    "category": "ai",
-   "title": "Corrective RAG",
+   "title": "Advanced CRAG for efficient retrieval",
    "tagline": "A question-answering system that checks its sources, then checks itself.",
-   "when": "December 2026",
+   "when": "2026",
    "what": "Retrieval-augmented generation for clinical questions. It grades what it retrieved, drops irrelevant sentences, searches the web when its sources fall short, and verifies the final answer.",
    "why_different": "Two checkpoints, one before the answer is written and one after. An answer with unsupported claims is sent back and rewritten.",
    "result": "No hallucinated answers on a 10-question clinical test set, where plain RAG hallucinated on 6 of 10. Key-fact recall rose from 30% to 96.7%.",
-   "stat_value": "0 of 10",
-   "stat_label": "hallucinated answers",
+   "stat_value": "",
+   "stat_label": "",
    "features": [
     "Hybrid retrieval: BM25 and TF-IDF fused with reciprocal rank fusion",
     "Retrieval grader routes each query: correct, ambiguous or incorrect",
@@ -557,9 +551,7 @@
     ]
    ],
    "built_with": [
-    "Antigravity",
-    "Claude",
-    "VS Code"
+    "Antigravity"
    ],
    "code_link": "https://github.com/Kishore-iitr/Advanced-CRAG-for-efficient-retrieval-",
    "demo_link": "",
@@ -571,7 +563,7 @@
     ]
    ],
    "show": true,
-   "pinned": false
+   "pinned": true
   },
   {
    "id": "event-planner",
@@ -710,16 +702,16 @@
    "pinned": false
   },
   {
-   "id": "function-calling",
+   "id": "fine-tuning-llm",
    "category": "ai",
-   "title": "Teaching a small model to call functions",
+   "title": "Post-Training a 1.7B LLM for Function Calling (LoRA SFT + GRPO)",
    "tagline": "Fine-tuning a 1.7B model on free GPUs, measured on a frozen public benchmark.",
    "when": "December 2026",
    "what": "Two-stage fine-tuning of Qwen3-1.7B for tool use: supervised training first, then reinforcement learning with a rule-based reward.",
    "why_different": "The test set was frozen before the first run and every claim has a confidence interval. It runs on free compute with no paid API.",
    "result": "Supervised training moved overall accuracy from 87.4% to 89.0% on 1,240 test items, a gain within the margin of error. The study also found a cost: the model became worse at knowing when not to call a function (83.3% to 75.4%).",
-   "stat_value": "1,240",
-   "stat_label": "frozen test items",
+   "stat_value": "",
+   "stat_label": "",
    "features": [
     "LoRA supervised fine-tuning on 15,000 xLAM examples",
     "GRPO reinforcement learning with a deterministic AST-match reward",
@@ -754,9 +746,7 @@
     ]
    ],
    "built_with": [
-    "Antigravity",
-    "Claude",
-    "VS Code"
+    "Claude"
    ],
    "code_link": "https://github.com/Kishore-iitr/finetuning-small-llm",
    "demo_link": "",
@@ -772,7 +762,7 @@
     ]
    ],
    "show": true,
-   "pinned": false
+   "pinned": true
   },
   {
    "id": "llm-tracing",
@@ -802,11 +792,9 @@
     ]
    ],
    "built_with": [
-    "Antigravity",
-    "Claude",
-    "VS Code"
+    "Antigravity"
    ],
-   "code_link": "",
+   "code_link": "https://github.com/Kishore-iitr/Local-LLM-Instrumentation-Tracing-and-Replay-Platform",
    "demo_link": "",
    "demo_label": "",
    "images": [
