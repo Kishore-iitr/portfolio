@@ -37,9 +37,9 @@
   }
 
   /* ---------- sign in ---------- */
-  async function signIn(t, remember) {
+  async function signIn(t, remember, msg = $('login-msg')) {
     token = t.trim();
-    $('login-msg').textContent = '';
+    msg.textContent = '';
     try {
       if (!LOCAL) {
         const repo = await gh('');
@@ -52,7 +52,7 @@
       render();
     } catch (e) {
       $('login').hidden = false; $('app').hidden = true;
-      $('login-msg').textContent = e.message;
+      msg.textContent = e.message;
       sessionStorage.removeItem('gh-token'); localStorage.removeItem('gh-token');
     }
   }
@@ -340,7 +340,65 @@
     $('publish').disabled = false;
   };
 
+  /* ---------- password: the token, locked with the owner's password, lives in admin/lock.json ---------- */
+  const LOCK = 'admin/lock.json', ITER = 600000;
+  const fromB64 = t => Uint8Array.from(atob(t), c => c.charCodeAt(0));
+  async function keyFrom(password, salt, iter) {
+    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey']);
+    return crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations: iter }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+  }
+  async function lockToken(password) {
+    const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+    const data = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await keyFrom(password, salt, ITER), new TextEncoder().encode(token));
+    return { v: 1, kdf: 'PBKDF2-SHA256', iter: ITER, cipher: 'AES-256-GCM', salt: b64encode(salt), iv: b64encode(iv), data: b64encode(new Uint8Array(data)) };
+  }
+  async function unlockToken(lock, password) {
+    const key = await keyFrom(password, fromB64(lock.salt), lock.iter);
+    try { return new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: fromB64(lock.iv) }, key, fromB64(lock.data))); }
+    catch { throw new Error('That password is not right.'); }
+  }
+  async function readLock() {
+    if (LOCAL) { const l = localStorage.getItem('local-lock'); return l ? JSON.parse(l) : null; }
+    try { const r = await fetch('lock.json', { cache: 'no-store' }); return r.ok ? r.json() : null; } catch { return null; }
+  }
+
+  let lock = null;
+  $('pw-form').onsubmit = async e => {
+    e.preventDefault();
+    $('pw-msg').textContent = ''; $('pw-go').disabled = true; $('pw-go').textContent = 'Unlocking…';
+    try { await signIn(await unlockToken(lock, $('pw').value), $('pw-remember').checked, $('pw-msg')); }
+    catch (err) { $('pw-msg').textContent = err.message; }
+    $('pw-go').disabled = false; $('pw-go').textContent = 'Sign in';
+  };
+  $('use-token').onclick = () => { $('pw-form').hidden = true; $('token-box').hidden = false; $('token').focus(); };
+
+  const dlg = $('pw-dialog');
+  $('setpw').onclick = () => { $('setpw-form').reset(); $('np-msg').textContent = ''; dlg.showModal(); };
+  $('np-cancel').onclick = () => dlg.close();
+  $('setpw-form').onsubmit = async e => {
+    e.preventDefault();
+    const a = $('np1').value, b = $('np2').value;
+    if (a.length < 14) { $('np-msg').textContent = 'Use at least 14 characters. Four random words work well.'; return; }
+    if (a !== b) { $('np-msg').textContent = 'The two passwords are different.'; return; }
+    $('np-save').disabled = true; $('np-msg').textContent = 'Saving…';
+    try {
+      const locked = await lockToken(a);
+      if (LOCAL) localStorage.setItem('local-lock', JSON.stringify(locked));
+      else {
+        const existing = await gh(`/contents/${LOCK}?ref=${BRANCH}`, { allow404: true });
+        await putFile(LOCK, b64encode(new TextEncoder().encode(JSON.stringify(locked, null, 1) + '\n')), existing ? 'Change admin password' : 'Set admin password', existing?.sha);
+      }
+      dlg.close();
+      setStatus('Password saved. It works for sign-in in about a minute.', 'ok');
+    } catch (err) { $('np-msg').textContent = err.message; }
+    $('np-save').disabled = false;
+  };
+
   /* start */
-  if (LOCAL) { document.querySelector('.login h1').textContent = 'Portfolio admin (local test)'; }
-  if (token || LOCAL) signIn(token || 'local', !!localStorage.getItem('gh-token'));
+  (async () => {
+    if (token) return signIn(token, !!localStorage.getItem('gh-token'));
+    lock = await readLock();
+    if (lock) { $('pw-form').hidden = false; $('token-box').hidden = true; $('pw').focus(); }
+    if (LOCAL) document.querySelector('.login h1').textContent = 'Portfolio admin (local test)';
+  })();
 })();

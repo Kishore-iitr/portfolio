@@ -13,10 +13,19 @@
   <!-- sign in -->
   <main id="login" class="login">
     <h1>Portfolio admin</h1>
-    <p>Sign in with a GitHub access token that can write to the <b>portfolio</b> repository. Only you have one, so only you can save changes.</p>
+    <form id="pw-form" hidden>
+      <label for="pw">Password</label>
+      <input id="pw" type="password" autocomplete="current-password" required>
+      <label class="check"><input type="checkbox" id="pw-remember"> Keep me signed in on this device</label>
+      <button type="submit" id="pw-go">Sign in</button>
+      <p class="msg" id="pw-msg" role="alert"></p>
+      <p class="hint" style="margin-top:14px">Forgot it? <button type="button" class="linkish" id="use-token">Sign in with a GitHub token instead</button>, then set a new password.</p>
+    </form>
+    <div id="token-box">
+    <p>Sign in with a GitHub access token that can write to the <b>portfolio</b> repository. After that you can set a password and use that instead.</p>
     <form id="login-form">
       <label for="token">GitHub access token</label>
-      <input id="token" type="password" autocomplete="current-password" spellcheck="false" required>
+      <input id="token" type="password" autocomplete="off" spellcheck="false" required>
       <label class="check"><input type="checkbox" id="remember"> Keep me signed in on this device</label>
       <button type="submit">Sign in</button>
       <p class="msg" id="login-msg" role="alert"></p>
@@ -32,6 +41,7 @@
       </ol>
       <p>The token stays in this browser. It is sent only to GitHub.</p>
     </details>
+    </div>
   </main>
 
   <!-- editor -->
@@ -43,6 +53,7 @@
       <button type="button" id="preview" class="ghost">Preview</button>
       <button type="button" id="publish">Publish</button>
       <a href="../" target="_blank" class="ghost">Live site</a>
+      <button type="button" id="setpw" class="ghost">Set password</button>
       <button type="button" id="logout" class="ghost">Sign out</button>
     </header>
     <div class="body">
@@ -61,6 +72,18 @@
       <main class="editor" id="editor"></main>
     </div>
   </div>
+  <dialog id="pw-dialog" class="pwd">
+    <form id="setpw-form" method="dialog">
+      <h2>Set a password</h2>
+      <p class="hint">Next time you can sign in with this password instead of the token. Use a long one, such as four random words: the locked token is stored in your public repository, so a short password could be guessed.</p>
+      <label for="np1">New password <small>(at least 14 characters)</small></label>
+      <input id="np1" type="password" autocomplete="new-password" minlength="14" required>
+      <label for="np2">Type it again</label>
+      <input id="np2" type="password" autocomplete="new-password" required>
+      <p class="msg" id="np-msg" role="alert"></p>
+      <div class="flags"><button type="submit" id="np-save">Save password</button><button type="button" class="ghost" id="np-cancel">Cancel</button></div>
+    </form>
+  </dialog>
   <script src="admin.js"></script>
 </body>
 </html>
