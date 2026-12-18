@@ -49,12 +49,12 @@
   {
    "id": "omnistream",
    "category": "dev",
-   "title": "OmniStream Live",
-   "tagline": "Talk to an AI agent by voice, camera and shared screen, in one browser tab.",
+   "title": "Real-Time Speech-to-Speech & Vision Agent",
+   "tagline": "Talk to an AI agent by voice, camera and shared screen, in one browser tab. ",
    "when": "2026",
-   "what": "A real-time conversational platform that streams audio and video over WebRTC to Gemini Live and speaks back, with a live transcript alongside.",
+   "what": "A real-time conversational platform that streams audio, video, and your shared screen over WebRTC to Gemini Live. It can float over other apps and actively reason about whatever is on your screen, speaking back with a live transcript alongside.",
    "why_different": "Speech goes in and speech comes out of one model, with no separate transcription and voice steps, so you can interrupt it naturally.",
-   "result": "A working full-duplex studio with voice, webcam, screen sharing and text chat on a single page.",
+   "result": "A working full-duplex studio with voice, webcam, screen reasoning, text chat, and an overlay mode that stays accessible over other apps.",
    "stat_value": "",
    "stat_label": "",
    "features": [
@@ -87,9 +87,7 @@
     ]
    ],
    "built_with": [
-    "Antigravity",
-    "Claude",
-    "VS Code"
+    "Antigravity"
    ],
    "code_link": "https://github.com/Kishore-iitr/Real-Time-multimodal-live-agent",
    "demo_link": "",
@@ -101,7 +99,7 @@
     ]
    ],
    "show": true,
-   "pinned": false
+   "pinned": true
   },
   {
    "id": "business-intelligence",
