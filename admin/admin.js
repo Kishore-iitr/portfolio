@@ -5,7 +5,7 @@
   const API = `https://api.github.com/repos/${REPO}`;
   // Test mode for working on this page locally: ?local on localhost reads ../data and never writes to GitHub.
   const LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && new URLSearchParams(location.search).has('local');
-  const KNOWN_TOOLS = ['Antigravity', 'Claude'];
+  const KNOWN_TOOLS = ['Antigravity', 'Claude', 'VS Code'];
   const $ = id => document.getElementById(id);
   const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids.filter(k => k != null)); return n; };
 

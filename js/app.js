@@ -46,10 +46,10 @@
   const picture = (file, alt) => el('img', { src: 'img/' + file, alt, className: FIT.test(file) ? 'fit' : '', loading: 'lazy', decoding: 'async' });
 
   /* "Built with" marks: a known tool shows its icon, anything else shows its name */
-  const LOGOS = { antigravity: 'logo-antigravity.png', claude: 'logo-claude.png' };
+  const LOGOS = { antigravity: 'logo-antigravity.png', claude: 'logo-claude.png', 'vs code': 'logo-vscode.png' };
   function builtWith(names, big) {
     if (!names.length) return null;
-    const label = 'Built with ' + names.join(' and ');
+    const label = 'Built with ' + new Intl.ListFormat('en', { type: 'conjunction' }).format(names);
     const box = el('span', { className: big ? 'built big' : 'built', title: label });
     box.setAttribute('aria-label', label);
     box.append(el('span', { className: 'bw', textContent: 'Built with' }));
