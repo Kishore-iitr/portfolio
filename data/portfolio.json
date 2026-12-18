@@ -99,7 +99,8 @@
     ]
    ],
    "show": true,
-   "pinned": true
+   "pinned": true,
+   "pin_rank": 2
   },
   {
    "id": "business-intelligence",
@@ -205,7 +206,8 @@
     ]
    ],
    "show": true,
-   "pinned": true
+   "pinned": true,
+   "pin_rank": 5
   },
   {
    "id": "ai-tutor",
@@ -440,7 +442,8 @@
     ]
    ],
    "show": true,
-   "pinned": true
+   "pinned": true,
+   "pin_rank": 1
   },
   {
    "id": "task-model-induction",
@@ -555,7 +558,8 @@
     ]
    ],
    "show": true,
-   "pinned": true
+   "pinned": true,
+   "pin_rank": 4
   },
   {
    "id": "event-planner",
@@ -750,7 +754,8 @@
     ]
    ],
    "show": true,
-   "pinned": true
+   "pinned": true,
+   "pin_rank": 3
   },
   {
    "id": "llm-tracing",
