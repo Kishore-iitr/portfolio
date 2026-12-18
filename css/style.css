@@ -129,3 +129,31 @@ figcaption { margin-top: 9px; font-size: .95rem; color: var(--soft); }
   .d-media figure img { max-height: 44vh; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* built-with mark, features, tool list (added with the sheet) */
+.card .pic { position: relative; }
+.built { display: inline-flex; align-items: center; gap: 4px; font-size: .68rem; font-weight: 600; line-height: 1; color: var(--soft); }
+.card .built { position: absolute; right: 7px; bottom: 7px; padding: 4px 6px 4px 7px; border-radius: 99px; background: rgb(255 255 255 / .9); color: #33454f; box-shadow: 0 1px 3px rgb(0 0 0 / .18); }
+.built img { width: 14px; height: 14px; border-radius: 3px; }
+.built .bw { margin-right: 1px; }
+.built.big { margin-top: 26px; gap: 6px; font-size: .85rem; }
+.built.big img { width: 18px; height: 18px; }
+.built.big .bw-name { margin-right: 6px; color: var(--text); }
+.d-features { margin: 4px 0 0; padding-left: 1.15em; }
+.d-features li { margin-top: 3px; text-wrap: pretty; }
+.d-features li::marker { color: var(--ink); }
+.d-stack { margin-top: 6px; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 5px 16px; font-size: .95rem; }
+.d-stack div { display: contents; }
+.d-stack dt { color: var(--soft); }
+.d-stack dt:empty::before { content: "Tool"; }
+.d-stack dd { font-weight: 600; }
+.d-text [hidden] { display: none; }
+.d-links { margin-top: 20px; }
+.d-links a.demo { background: var(--ink); }
+.d-links a.demo:hover { background: var(--text); }
+.d-links .nolink { align-self: center; color: var(--soft); font-size: .95rem; }
+.preview-note { position: sticky; top: 0; z-index: 9; margin: 0; padding: 9px 20px; background: #ffc04d; color: #1b1300; font-weight: 600; text-align: center; }
+.error { padding: 40px 0; color: #bf2f1f; font-weight: 600; }
+@media (max-width: 520px) { .d-stack { grid-template-columns: 1fr; gap: 0; } .d-stack dd { margin-bottom: 7px; } }
+[data-cat="pinned"] { --line: #10212c; --ink: #10212c; }
+@media (prefers-color-scheme: dark) { [data-cat="pinned"] { --line: #e6eef2; --ink: #e6eef2; } }

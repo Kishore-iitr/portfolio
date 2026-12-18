@@ -1,0 +1,1836 @@
+{
+ "profile": {
+  "name": "Kishore S",
+  "intro": "I study Engineering Physics at IIT Roorkee and build AI systems, software and machines that move.",
+  "links": [
+   {
+    "label": "GitHub",
+    "text": "https://github.com/Kishore-iitr"
+   }
+  ],
+  "also": [
+   {
+    "label": "Drones",
+    "text": "Global Rank 8 of more than 100 teams, International Space Drone Challenge 2025"
+   },
+   {
+    "label": "Leadership",
+    "text": "Joint Secretary of AirSoc, IIT Roorkee, with a team of more than 40"
+   },
+   {
+    "label": "Internships",
+    "text": "Him Soft Solution, data science and AI. Titan Company, research"
+   }
+  ]
+ },
+ "categories": [
+  {
+   "id": "dev",
+   "name": "Development",
+   "blurb": "Full-stack products and web apps."
+  },
+  {
+   "id": "ai",
+   "name": "AI and agents",
+   "blurb": "Agents, retrieval, guardrails, fine-tuning and the tooling around language models."
+  },
+  {
+   "id": "data",
+   "name": "Data and ML",
+   "blurb": "Prediction, risk, recommendation and vision on real datasets."
+  },
+  {
+   "id": "embedded",
+   "name": "Embedded",
+   "blurb": "Firmware, control code and the software that runs on devices."
+  }
+ ],
+ "projects": [
+  {
+   "id": "omnistream",
+   "category": "dev",
+   "title": "OmniStream Live",
+   "tagline": "Talk to an AI agent by voice, camera and shared screen, in one browser tab.",
+   "when": "2026",
+   "what": "A real-time conversational platform that streams audio and video over WebRTC to Gemini Live and speaks back, with a live transcript alongside.",
+   "why_different": "Speech goes in and speech comes out of one model, with no separate transcription and voice steps, so you can interrupt it naturally.",
+   "result": "A working full-duplex studio with voice, webcam, screen sharing and text chat on a single page.",
+   "stat_value": "",
+   "stat_label": "",
+   "features": [
+    "Full-duplex voice conversation you can interrupt",
+    "Webcam and screen sharing streamed to the model",
+    "Live transcript and text chat in the same session",
+    "API keys entered in the browser or kept in .env",
+    "Choice of Gemini voice"
+   ],
+   "tools": [
+    [
+     "Model",
+     "Gemini Live (speech to speech)"
+    ],
+    [
+     "Agent framework",
+     "Stream Vision-Agents"
+    ],
+    [
+     "Media transport",
+     "GetStream WebRTC SFU"
+    ],
+    [
+     "Backend",
+     "FastAPI, Python 3.13"
+    ],
+    [
+     "Frontend",
+     "JavaScript, Web Audio API"
+    ]
+   ],
+   "built_with": [
+    "Antigravity",
+    "Claude"
+   ],
+   "code_link": "https://github.com/Kishore-iitr/Real-Time-multimodal-live-agent",
+   "demo_link": "",
+   "demo_label": "",
+   "images": [
+    [
+     "omnistream.webp",
+     "The in-page studio"
+    ]
+   ],
+   "show": true,
+   "pinned": false
+  },
+  {
+   "id": "business-intelligence",
+   "category": "dev",
+   "title": "Company intelligence platform",
+   "tagline": "From scattered business directories to one clean company database.",
+   "when": "Internship, June 2026 – present",
+   "what": "A data platform built as a Data Science and AI intern at Him Soft Solution. It discovers companies country by country, enriches each record, removes duplicates and presents the analysis.",
+   "why_different": "New countries are added through configuration files instead of new code, and long runs resume from checkpoints after a failure.",
+   "result": "First deployment covers the UAE with more than 213,000 company records. The design supports over 12 countries.",
+   "stat_value": "213K+",
+   "stat_label": "company records",
+   "features": [
+    "Seven-phase acquisition pipeline, from country setup to contact discovery",
+    "Browser automation for directory scraping",
+    "Fuzzy-matching deduplication and contact validation",
+    "Checkpointed runs that resume after failures",
+    "Interactive analysis dashboard"
+   ],
+   "tools": [
+    [
+     "Scraping",
+     "Playwright"
+    ],
+    [
+     "Data",
+     "Pandas, fuzzy matching"
+    ],
+    [
+     "Dashboard",
+     "Streamlit, Plotly"
+    ]
+   ],
+   "built_with": [
+    "Antigravity",
+    "Claude"
+   ],
+   "code_link": "https://github.com/Kishore-iitr/Business-Intelligence-Data-Collection-Platform",
+   "demo_link": "",
+   "demo_label": "",
+   "images": [
+    [
+     "bi-funnel.webp",
+     "Architecture, from the design deck"
+    ],
+    [
+     "bi-phases.webp",
+     "The seven-phase acquisition pipeline"
+    ]
+   ],
+   "show": true,
+   "pinned": false
+  },
+  {
+   "id": "alphavision",
+   "category": "dev",
+   "title": "AlphaVision AI",
+   "tagline": "Stock forecasting that shows its uncertainty as well as its prediction.",
+   "when": "2026",
+   "what": "A full-stack equity analysis platform that combines GARCH and ARIMA with XGBoost, LightGBM, CatBoost and random forest forecasts over several horizons.",
+   "why_different": "Models compete on time-ordered data with no leakage from the future, and SHAP explains why the winner predicted what it did.",
+   "result": "Complete Next.js and FastAPI application with risk corridors, explanations and an analyst chat, packaged in Docker.",
+   "stat_value": "",
+   "stat_label": "",
+   "features": [
+    "Automated model tournament on leak-free time splits",
+    "GARCH volatility corridors around each forecast",
+    "SHAP explanations for every prediction",
+    "LLM analyst chat over the results",
+    "Redis caching and Docker deployment"
+   ],
+   "tools": [
+    [
+     "Forecasting",
+     "XGBoost, LightGBM, CatBoost, GARCH, ARIMA"
+    ],
+    [
+     "Explainability",
+     "SHAP"
+    ],
+    [
+     "LLM",
+     "OpenRouter"
+    ],
+    [
+     "Cache",
+     "Redis"
+    ],
+    [
+     "Stack",
+     "Next.js, FastAPI, Docker"
+    ]
+   ],
+   "built_with": [
+    "Antigravity",
+    "Claude"
+   ],
+   "code_link": "",
+   "demo_link": "",
+   "demo_label": "",
+   "images": [
+    [
+     "alphavision.svg",
+     "Illustration: a price forecast with widening risk corridors"
+    ]
+   ],
+   "show": true,
+   "pinned": false
+  },
+  {
+   "id": "ai-tutor",
+   "category": "dev",
+   "title": "AI Tutor",
+   "tagline": "Class 10 science and maths notes with a tutor that answers on the spot.",
+   "when": "2026",
+   "what": "A learning site for CBSE Class 10 with chapter notes, interactive simulations and Putty, an assistant that answers questions by text or voice.",
+   "why_different": "Runs as one static page with no backend. Equations render properly and each simulation is matched to its chapter.",
+   "result": "Covers the Class 10 science and mathematics chapters, with streaming answers and saved chats.",
+   "stat_value": "",
+   "stat_label": "",
+   "features": [
+    "Chapter-by-chapter notes scraped and structured",
+    "PhET simulations matched to chapters",
+    "Streaming answers with a stop button",
+    "Voice input",
+    "Model switcher and usage meter",
+    "Chats saved in the browser"
+   ],
+   "tools": [
+    [
+     "LLM access",
+     "Puter.js, OpenRouter auto-router"
+    ],
+    [
+     "Maths rendering",
+     "KaTeX"
+    ],
+    [
+     "Voice",
+     "Web Speech API"
+    ]
+   ],
+   "built_with": [
+    "Antigravity",
+    "Claude"
+   ],
+   "code_link": "https://github.com/Kishore-iitr/AI_TUTOR",
+   "demo_link": "",
+   "demo_label": "",
+   "images": [
+    [
+     "tutor.webp",
+     "Chapter reader with the tutor button at bottom right"
+    ]
+   ],
+   "show": true,
+   "pinned": false
+  },
+  {
+   "id": "fourier-studio",
+   "category": "dev",
+   "title": "Fourier Audio Studio",
+   "tagline": "Pull a sound apart into its frequencies, change them, and listen again.",
+   "when": "April 2026",
+   "what": "An interactive tool that shows the waveform, spectrum and spectrogram of any audio file, filters chosen frequencies and rebuilds the signal.",
+   "why_different": "Makes the mathematics audible: remove a band, hear the difference, and see the reconstruction error.",
+   "result": "Deployed as a public web app that handles WAV, MP3, AAC and FLAC.",
+   "stat_value": "",
+   "stat_label": "",
+   "features": [
+    "Waveform, FFT spectrum and spectrogram views",
+    "Band-stop and band-pass filters",
+    "Inverse-FFT reconstruction with error measure",
+    "Play and download the processed audio"
+   ],
+   "tools": [
+    [
+     "Signal processing",
+     "NumPy FFT, SciPy, librosa"
+    ],
+    [
+     "App",
+     "Streamlit"
+    ]
+   ],
+   "built_with": [
+    "Antigravity",
+    "Claude"
+   ],
+   "code_link": "https://github.com/Kishore-iitr/Fourier_Audio_studio",
+   "demo_link": "https://musicfrequencyanalysis.streamlit.app/",
+   "demo_label": "Live app (may take a minute to wake)",
+   "images": [
+    [
+     "fourier.webp",
+     "The app on first load"
+    ]
+   ],
+   "show": true,
+   "pinned": false
+  },
+  {
+   "id": "youth-hub",
+   "category": "dev",
+   "title": "Youth Leadership Hub playbook",
+   "tagline": "A free website that shows a town how to run its own youth hub.",
+   "when": "2026",
+   "what": "A strategy project published as a website: governance, a 12-month calendar, funding and a replication checklist for semi-urban Indian towns.",
+   "why_different": "The model runs with no paid full-time staff, on a budget of about ₹3.6 lakh a year.",
+   "result": "Published and live, with a pilot plan for Belagavi and a 20-step launch checklist.",
+   "stat_value": "",
+   "stat_label": "",
+   "features": [
+    "Theory of change and hub operating model",
+    "Rotating volunteer governance",
+    "12-month activity calendar",
+    "Funding plan with no single funder above 40%",
+    "20-step replication checklist"
+   ],
+   "tools": [
+    [
+     "Site",
+     "HTML, CSS, GitHub Pages"
+    ]
+   ],
+   "built_with": [
+    "Antigravity",
+    "Claude"
+   ],
+   "code_link": "https://github.com/Kishore-iitr/Youth-Hub-Playbook",
+   "demo_link": "https://kishore-iitr.github.io/Youth-Hub-Playbook/",
+   "demo_label": "Live site",
+   "images": [
+    [
+     "youth.webp",
+     "The live playbook"
+    ]
+   ],
+   "show": true,
+   "pinned": false
+  },
+  {
+   "id": "flipkart-genie",
+   "category": "ai",
+   "title": "Flipkart Genie",
+   "tagline": "Say what you want to achieve and get a complete, compatible cart.",
+   "when": "May–June 2026, updated December 2026",
+   "what": "A concept shopping assistant for a product challenge at IIT Roorkee. It turns goals such as “build a drone under ₹50,000”, or a recipe, into a full basket. Not affiliated with Flipkart.",
+   "why_different": "A production-style agent stack: every request passes guardrails on the way in and out, retrieval is reranked and corrected with web search, and every model call goes through a gateway with fallbacks and full tracing.",
+   "result": "Working prototype with separate product and grocery agents, a live cart with budget totals, and a RAGAS evaluation pipeline.",
+   "stat_value": "",
+   "stat_label": "",
+   "features": [
+    "Seven-node LangGraph agent: input guardrail, analyzer, retrieval, web fallback, generator, grocery and output guardrail",
+    "Input and output safety rails written in Colang with NVIDIA NeMo Guardrails",
+    "Portkey AI gateway with automatic model fallback and retries",
+    "Qdrant vector search over Jina embeddings, reranked by a Jina reranker",
+    "Corrective RAG: weak retrieval triggers a web search through an MCP server (Tavily, DuckDuckGo, Wikipedia)",
+    "Grocery agent: ingredient extraction, quantity estimates, substitutions and availability checks",
+    "LangSmith tracing, Redis caching and Zod-validated structured outputs",
+    "RAGAS evaluation of retrieval and answers"
+   ],
+   "tools": [
+    [
+     "Agent orchestration",
+     "LangGraph, LangChain"
+    ],
+    [
+     "LLM gateway",
+     "Portkey"
+    ],
+    [
+     "Guardrails",
+     "NVIDIA NeMo Guardrails"
+    ],
+    [
+     "Vector database",
+     "Qdrant"
+    ],
+    [
+     "Embeddings",
+     "Jina embeddings v3"
+    ],
+    [
+     "Reranker",
+     "Jina reranker"
+    ],
+    [
+     "Retrieval pattern",
+     "Corrective RAG with web fallback"
+    ],
+    [
+     "Tools protocol",
+     "Model Context Protocol (MCP)"
+    ],
+    [
+     "Web search",
+     "Tavily, DuckDuckGo, Wikipedia"
+    ],
+    [
+     "Observability",
+     "LangSmith"
+    ],
+    [
+     "Cache",
+     "Redis"
+    ],
+    [
+     "Evaluation",
+     "RAGAS"
+    ],
+    [
+     "Models",
+     "OpenRouter, Ollama, Puter"
+    ],
+    [
+     "Structured output",
+     "Zod"
+    ],
+    [
+     "Frontend",
+     "Next.js, React 19, Zustand, Tailwind CSS"
+    ]
+   ],
+   "built_with": [
+    "Antigravity",
+    "Claude"
+   ],
+   "code_link": "https://github.com/Kishore-iitr/Flipkart-Genie",
+   "demo_link": "",
+   "demo_label": "",
+   "images": [
+    [
+     "genie-engine.webp",
+     "How a goal becomes a cart, from the product deck"
+    ],
+    [
+     "genie-layout.webp",
+     "Chat and cart side by side"
+    ],
+    [
+     "genie-crag.webp",
+     "Corrective retrieval over live inventory"
+    ]
+   ],
+   "show": true,
+   "pinned": false
+  },
+  {
+   "id": "task-model-induction",
+   "category": "ai",
+   "title": "From screen logs to automation",
+   "tagline": "Watches how office work is done, finds what to automate, then automates it.",
+   "when": "October 2026",
+   "what": "A seven-day engineering challenge. It splits raw desktop recordings into separate business tasks, ranks them by automation value, and builds a working agent for the best candidate.",
+   "why_different": "Covers the whole path from unlabelled recordings to a running agent that turns written company rules into checked SQL, with a person reviewing exceptions.",
+   "result": "94.5% macro F1 at a 30-second tolerance across 63 sessions and 2,009 labelled task runs.",
+   "stat_value": "94.5%",
+   "stat_label": "macro F1 at 30 s",
+   "features": [
+    "OCR-grounded segmentation of continuous screen recordings",
+    "Automation-value scoring to rank candidate processes",
+    "Five-node LangGraph agent: parse, verify SQL, decide, commit, audit",
+    "Rules written in plain language compiled into parameterised SQL",
+    "Human review of held cases, on a cloud PostgreSQL database"
+   ],
+   "tools": [
+    [
+     "Agent orchestration",
+     "LangGraph"
+    ],
+    [
+     "Models",
+     "OpenRouter, Gemini"
+    ],
+    [
+     "OCR",
+     "Tesseract"
+    ],
+    [
+     "Database",
+     "PostgreSQL on Supabase"
+    ]
+   ],
+   "built_with": [
+    "Antigravity",
+    "Claude"
+   ],
+   "code_link": "https://github.com/Kishore-iitr/I-m-besides-you",
+   "demo_link": "",
+   "demo_label": "",
+   "images": [
+    [
+     "tmi-pipeline.webp",
+     "The rule pipeline in the working prototype"
+    ]
+   ],
+   "show": true,
+   "pinned": false
+  },
+  {
+   "id": "corrective-rag",
+   "category": "ai",
+   "title": "Corrective RAG",
+   "tagline": "A question-answering system that checks its sources, then checks itself.",
+   "when": "December 2026",
+   "what": "Retrieval-augmented generation for clinical questions. It grades what it retrieved, drops irrelevant sentences, searches the web when its sources fall short, and verifies the final answer.",
+   "why_different": "Two checkpoints, one before the answer is written and one after. An answer with unsupported claims is sent back and rewritten.",
+   "result": "No hallucinated answers on a 10-question clinical test set, where plain RAG hallucinated on 6 of 10. Key-fact recall rose from 30% to 96.7%.",
+   "stat_value": "0 of 10",
+   "stat_label": "hallucinated answers",
+   "features": [
+    "Hybrid retrieval: BM25 and TF-IDF fused with reciprocal rank fusion",
+    "Retrieval grader routes each query: correct, ambiguous or incorrect",
+    "Sentence-level refinement removes distracting text",
+    "Web-search fallback when local sources fall short",
+    "Hallucination check with up to two rewrites",
+    "Benchmarked against no-RAG and plain RAG"
+   ],
+   "tools": [
+    [
+     "Agent orchestration",
+     "LangGraph, LangChain"
+    ],
+    [
+     "Retrieval",
+     "BM25 + TF-IDF hybrid, reciprocal rank fusion"
+    ],
+    [
+     "Retrieval pattern",
+     "Corrective RAG"
+    ],
+    [
+     "Web search",
+     "DuckDuckGo"
+    ],
+    [
+     "Models",
+     "OpenRouter, Gemini"
+    ],
+    [
+     "Evaluation",
+     "RAGAS, TruLens RAG triad"
+    ],
+    [
+     "API",
+     "FastAPI"
+    ]
+   ],
+   "built_with": [
+    "Antigravity",
+    "Claude"
+   ],
+   "code_link": "https://github.com/Kishore-iitr/Advanced-CRAG-for-efficient-retrieval-",
+   "demo_link": "",
+   "demo_label": "",
+   "images": [
+    [
+     "crag.svg",
+     "Illustration: the correction loop"
+    ]
+   ],
+   "show": true,
+   "pinned": false
+  },
+  {
+   "id": "event-planner",
+   "category": "ai",
+   "title": "Agentic event planner",
+   "tagline": "Seven specialist agents plan a conference together.",
+   "when": "April 2026",
+   "what": "A multi-agent system for organising conferences. Separate agents handle sponsors, speakers, exhibitors, venues, pricing, community outreach and event operations.",
+   "why_different": "A router calls only the agents a request needs, and each answer passes hallucination and usefulness checks before it is shown.",
+   "result": "Deployed web app with a pricing simulator and full run tracing, entered in the HighPrep agentic AI challenge.",
+   "stat_value": "7",
+   "stat_label": "specialist agents",
+   "features": [
+    "Router that activates only the agents a request needs",
+    "Eight separate vector stores, one per knowledge area",
+    "Live web enrichment for sponsors, speakers and venues",
+    "Machine-learning pricing simulator",
+    "Hallucination and usefulness checks before answers are shown",
+    "API keys set at runtime in the app"
+   ],
+   "tools": [
+    [
+     "Agent orchestration",
+     "LangGraph, LangChain"
+    ],
+    [
+     "Vector database",
+     "ChromaDB"
+    ],
+    [
+     "Web search",
+     "Tavily"
+    ],
+    [
+     "Observability",
+     "LangSmith"
+    ],
+    [
+     "Models",
+     "OpenRouter, OpenAI"
+    ],
+    [
+     "App",
+     "Streamlit"
+    ]
+   ],
+   "built_with": [
+    "Antigravity",
+    "Claude"
+   ],
+   "code_link": "https://github.com/Kishore-iitr/Conference-Organizer-AI-Agent",
+   "demo_link": "https://eventplannerv1agent.streamlit.app/",
+   "demo_label": "Live app (may take a minute to wake)",
+   "images": [
+    [
+     "event-graph.webp",
+     "The agent graph"
+    ],
+    [
+     "event-app.webp",
+     "Control panel of the deployed app"
+    ]
+   ],
+   "show": true,
+   "pinned": false
+  },
+  {
+   "id": "rosteriq",
+   "category": "ai",
+   "title": "RosterIQ",
+   "tagline": "An operations agent for healthcare rosters that remembers past investigations.",
+   "when": "March 2026",
+   "what": "Built for the HiLabs AgentX challenge. It answers questions about provider-roster pipelines, finds stuck jobs and explains likely causes.",
+   "why_different": "Three kinds of memory: what it investigated before, how to run a diagnosis, and what the domain terms mean. Users can improve its procedures in plain language.",
+   "result": "Working agent with SQL grounded in the real schema, seven chart types and proactive alerts for failing markets.",
+   "stat_value": "",
+   "stat_label": "",
+   "features": [
+    "Custom ReAct agent loop with multi-model fallback",
+    "Episodic, procedural and semantic memory that persists across sessions",
+    "SQL generation grounded in the real schema to stop invented columns",
+    "Seven chart types chosen by the agent",
+    "Proactive alerts for failing markets and stuck jobs",
+    "Tiered web search for regulatory context"
+   ],
+   "tools": [
+    [
+     "Agent",
+     "Custom ReAct loop, LangChain"
+    ],
+    [
+     "Memory and vector stores",
+     "ChromaDB, FAISS, SQLite"
+    ],
+    [
+     "Embeddings",
+     "sentence-transformers"
+    ],
+    [
+     "Analytics engine",
+     "DuckDB"
+    ],
+    [
+     "Web search",
+     "Tavily"
+    ],
+    [
+     "Models",
+     "OpenRouter with fallbacks"
+    ],
+    [
+     "App",
+     "Streamlit, Plotly"
+    ]
+   ],
+   "built_with": [
+    "Antigravity",
+    "Claude"
+   ],
+   "code_link": "https://github.com/Kishore-iitr/intelligent-rosteriq",
+   "demo_link": "",
+   "demo_label": "",
+   "images": [
+    [
+     "roster.webp",
+     "Pipeline health heatmap"
+    ],
+    [
+     "roster2.webp",
+     "Retry and duration analysis"
+    ]
+   ],
+   "show": true,
+   "pinned": false
+  },
+  {
+   "id": "function-calling",
+   "category": "ai",
+   "title": "Teaching a small model to call functions",
+   "tagline": "Fine-tuning a 1.7B model on free GPUs, measured on a frozen public benchmark.",
+   "when": "December 2026",
+   "what": "Two-stage fine-tuning of Qwen3-1.7B for tool use: supervised training first, then reinforcement learning with a rule-based reward.",
+   "why_different": "The test set was frozen before the first run and every claim has a confidence interval. It runs on free compute with no paid API.",
+   "result": "Supervised training moved overall accuracy from 87.4% to 89.0% on 1,240 test items, a gain within the margin of error. The study also found a cost: the model became worse at knowing when not to call a function (83.3% to 75.4%).",
+   "stat_value": "1,240",
+   "stat_label": "frozen test items",
+   "features": [
+    "LoRA supervised fine-tuning on 15,000 xLAM examples",
+    "GRPO reinforcement learning with a deterministic AST-match reward",
+    "Frozen BFCL v4 test set graded by its official checker",
+    "Paired bootstrap confidence intervals",
+    "Quantised to 4-bit GGUF and served locally on a 4 GB GPU"
+   ],
+   "tools": [
+    [
+     "Base model",
+     "Qwen3-1.7B"
+    ],
+    [
+     "Fine-tuning",
+     "Hugging Face Transformers, PEFT (LoRA)"
+    ],
+    [
+     "Reinforcement learning",
+     "TRL (GRPO)"
+    ],
+    [
+     "Quantisation",
+     "llama.cpp GGUF Q4_K_M"
+    ],
+    [
+     "Serving",
+     "Ollama"
+    ],
+    [
+     "Evaluation",
+     "BFCL v4"
+    ]
+   ],
+   "built_with": [
+    "Antigravity",
+    "Claude"
+   ],
+   "code_link": "https://github.com/Kishore-iitr/finetuning-small-llm",
+   "demo_link": "",
+   "demo_label": "",
+   "images": [
+    [
+     "finetune-ast.webp",
+     "Accuracy by category for each system"
+    ],
+    [
+     "finetune-grpo.webp",
+     "Reward curves during reinforcement learning"
+    ]
+   ],
+   "show": true,
+   "pinned": false
+  },
+  {
+   "id": "llm-tracing",
+   "category": "ai",
+   "title": "Local LLM tracing and replay",
+   "tagline": "A flight recorder for language models running on your own machine.",
+   "when": "June–July 2026",
+   "what": "C++ hooks inside llama.cpp record the time, memory use and tensor state of each layer. A dashboard then replays the run step by step.",
+   "why_different": "You can scrub back through a finished run and look at attention maps at any point, instead of guessing from the final text.",
+   "result": "Sub-millisecond layer timing, with every generated token checked for NaN and infinity errors.",
+   "stat_value": "",
+   "stat_label": "",
+   "features": [
+    "Layer-by-layer latency and memory capture",
+    "Attention heatmaps and model topology view",
+    "Scrubbable playback timeline",
+    "Automatic log of numerical errors for every token"
+   ],
+   "tools": [
+    [
+     "Inference engine",
+     "llama.cpp (C++ hooks)"
+    ],
+    [
+     "Dashboard",
+     "Streamlit, Plotly"
+    ]
+   ],
+   "built_with": [
+    "Antigravity",
+    "Claude"
+   ],
+   "code_link": "",
+   "demo_link": "",
+   "demo_label": "",
+   "images": [
+    [
+     "llmtrace.svg",
+     "Illustration: attention map and layer timings"
+    ]
+   ],
+   "show": true,
+   "pinned": false
+  },
+  {
+   "id": "haqdarshak",
+   "category": "ai",
+   "title": "Welfare scheme assistant",
+   "tagline": "Helps people find government schemes they qualify for, in their own language.",
+   "when": "June 2026",
+   "what": "A chatbot that asks four or five simple questions, finds matching Indian welfare schemes and explains the documents needed.",
+   "why_different": "Sends the result as a short SMS that works on a basic keypad phone, and can run offline with a local model.",
+   "result": "Supports English, Hindi, Marathi, Tamil and Bengali, including mixed speech. It answers only from its scheme database and says so when it does not know.",
+   "stat_value": "5",
+   "stat_label": "languages",
+   "features": [
+    "Eligibility profiling in four or five questions",
+    "Answers grounded only in its scheme database",
+    "SMS summary for keypad phones",
+    "Printable document checklist",
+    "Switch between a cloud model and a fully offline local model"
+   ],
+   "tools": [
+    [
+     "Retrieval pattern",
+     "Grounded RAG over a scheme database"
+    ],
+    [
+     "Models",
+     "Gemini 2.5 Flash via OpenRouter, local GGUF via llama.cpp"
+    ],
+    [
+     "Messaging",
+     "Twilio SMS"
+    ],
+    [
+     "App",
+     "Streamlit"
+    ]
+   ],
+   "built_with": [
+    "Antigravity",
+    "Claude"
+   ],
+   "code_link": "https://github.com/Kishore-iitr/Welfare-Scheme-Assistant",
+   "demo_link": "",
+   "demo_label": "",
+   "images": [
+    [
+     "haqdarshak.svg",
+     "Illustration: a multilingual conversation ending in a checklist"
+    ]
+   ],
+   "show": true,
+   "pinned": false
+  },
+  {
+   "id": "support-auditor",
+   "category": "ai",
+   "title": "Support Integrity Auditor",
+   "tagline": "Finds support tickets that were given the wrong priority.",
+   "when": "June 2026",
+   "what": "Compares what a ticket says with the priority it was assigned, and flags the mismatches.",
+   "why_different": "Needs no hand labels. A local model and resolution times create the training signal, and each flag comes with evidence quoted from the ticket.",
+   "result": "Complete three-stage pipeline: labelling, a fine-tuned BERT classifier, and a written evidence file for each case.",
+   "stat_value": "",
+   "stat_label": "",
+   "features": [
+    "Weak labels from a local LLM combined with resolution times",
+    "BERT classifier with weighted loss for class imbalance",
+    "Checkpointed labelling that resumes safely",
+    "Evidence file for each flagged ticket, citing only the ticket text"
+   ],
+   "tools": [
+    [
+     "Labelling model",
+     "Mistral via Ollama"
+    ],
+    [
+     "Classifier",
+     "BERT (Hugging Face Transformers)"
+    ],
+    [
+     "Embeddings",
+     "sentence-transformers"
+    ]
+   ],
+   "built_with": [
+    "Antigravity",
+    "Claude"
+   ],
+   "code_link": "https://github.com/Kishore-iitr/Support-Integrity-Auditor-SIA",
+   "demo_link": "",
+   "demo_label": "",
+   "images": [
+    [
+     "sia.svg",
+     "Illustration: assigned priority against what the ticket says"
+    ]
+   ],
+   "show": true,
+   "pinned": false
+  },
+  {
+   "id": "llm-gateway",
+   "category": "ai",
+   "title": "Cost-aware LLM gateway",
+   "tagline": "Sends each question to the cheapest model that can answer it.",
+   "when": "In progress",
+   "what": "A gateway that chooses between small and larger Qwen3 models, with reasoning switched on or off, for every request.",
+   "why_different": "Works with any app that already uses the OpenAI API, and lets the caller set how much quality matters.",
+   "result": "Router, cache and gateway code are public. Final measurements are still being collected.",
+   "stat_value": "",
+   "stat_label": "",
+   "features": [
+    "Learned router across four model tiers",
+    "Escalation to a stronger tier when needed",
+    "Semantic cache for repeated questions",
+    "OpenAI-compatible endpoint with a quality header"
+   ],
+   "tools": [
+    [
+     "Models",
+     "Qwen3 1.7B and 4B via Ollama"
+    ],
+    [
+     "Routing",
+     "Learned router"
+    ],
+    [
+     "Cache",
+     "Semantic cache (sentence-transformers, SQLite)"
+    ],
+    [
+     "API",
+     "OpenAI-compatible"
+    ]
+   ],
+   "built_with": [
+    "Antigravity",
+    "Claude"
+   ],
+   "code_link": "https://github.com/Kishore-iitr/cost-aware-llm-gateway",
+   "demo_link": "",
+   "demo_label": "",
+   "images": [
+    [
+     "gateway.svg",
+     "Illustration: routing across four model tiers"
+    ]
+   ],
+   "show": true,
+   "pinned": false
+  },
+  {
+   "id": "injection-firewall",
+   "category": "ai",
+   "title": "Prompt-injection firewall",
+   "tagline": "A guard against hidden instructions that try to hijack an AI agent.",
+   "when": "In progress",
+   "what": "A protective layer between an agent and the content it reads, designed to catch instructions planted in emails, pages and documents.",
+   "why_different": "Each defence layer is tested on its own against a public agent-security benchmark, so its real contribution is visible.",
+   "result": "Early stage: the specification and first modules are public.",
+   "stat_value": "",
+   "stat_label": "",
+   "features": [
+    "Layered defences tested one at a time",
+    "Fine-tuned injection detector",
+    "Evaluation on the AgentDojo benchmark"
+   ],
+   "tools": [
+    [
+     "Detector",
+     "Hugging Face Transformers"
+    ],
+    [
+     "Agent model",
+     "Qwen3 via Ollama"
+    ],
+    [
+     "Benchmark",
+     "AgentDojo"
+    ]
+   ],
+   "built_with": [
+    "Antigravity",
+    "Claude"
+   ],
+   "code_link": "https://github.com/Kishore-iitr/Injection-firewall",
+   "demo_link": "",
+   "demo_label": "",
+   "images": [
+    [
+     "firewall.svg",
+     "Illustration: filtering safe and injected content"
+    ]
+   ],
+   "show": true,
+   "pinned": false
+  },
+  {
+   "id": "credit-card-fraud",
+   "category": "data",
+   "title": "Real-time card fraud detection",
+   "tagline": "Finding the 0.17% of transactions that are fraud, and explaining each alert.",
+   "when": "November 2026",
+   "what": "A fraud-scoring service that combines XGBoost and extra trees on heavily imbalanced data, compared with an approach from published research.",
+   "why_different": "Each score comes with a SHAP explanation, so a reviewer can see which signals raised the alarm.",
+   "result": "Area under the precision-recall curve of 0.866, against 0.728 for the research baseline, with false alarms cut from 29 to 17.",
+   "stat_value": "0.866",
+   "stat_label": "AUPRC, baseline 0.728",
+   "features": [
+    "SMOTE-balanced XGBoost and extra-trees ensemble",
+    "Decision threshold tuned on the precision-recall curve",
+    "SHAP explanation for each transaction",
+    "Real-time scoring API"
+   ],
+   "tools": [
+    [
+     "Models",
+     "XGBoost, extra trees"
+    ],
+    [
+     "Imbalance",
+     "SMOTE"
+    ],
+    [
+     "Explainability",
+     "SHAP"
+    ],
+    [
+     "API",
+     "FastAPI"
+    ]
+   ],
+   "built_with": [
+    "Antigravity",
+    "Claude"
+   ],
+   "code_link": "",
+   "demo_link": "",
+   "demo_label": "",
+   "images": [
+    [
+     "fraud-pr.webp",
+     "Precision and recall against the baseline"
+    ],
+    [
+     "fraud-shap.webp",
+     "What drives the model's decisions"
+    ],
+    [
+     "fraud-cm.webp",
+     "Confusion matrices for both approaches"
+    ]
+   ],
+   "show": true,
+   "pinned": false
+  },
+  {
+   "id": "house-prices",
+   "category": "data",
+   "title": "House prices from satellite images",
+   "tagline": "Adds a view from above to the usual bedrooms and square feet.",
+   "when": "January 2026",
+   "what": "A price model that combines property records with features taken from satellite images by a neural network.",
+   "why_different": "Grad-CAM heatmaps show which parts of the neighbourhood influenced each valuation.",
+   "result": "R² of 0.897 with images against 0.891 without. A small gain, and the study shows that how the two are combined matters more than the image network.",
+   "stat_value": "0.897",
+   "stat_label": "R² score",
+   "features": [
+    "Satellite images fetched from coordinates",
+    "CNN image features reduced with PCA",
+    "Comparison of nine regression models",
+    "Grad-CAM explanations on the images"
+   ],
+   "tools": [
+    [
+     "Vision",
+     "EfficientNet-B2, ResNet18"
+    ],
+    [
+     "Regression",
+     "XGBoost, LightGBM"
+    ],
+    [
+     "Explainability",
+     "Grad-CAM"
+    ]
+   ],
+   "built_with": [
+    "Antigravity",
+    "Claude"
+   ],
+   "code_link": "https://github.com/Kishore-iitr/MultiModal-House-Price-Prediction",
+   "demo_link": "",
+   "demo_label": "",
+   "images": [
+    [
+     "house-map.webp",
+     "Price by location in the dataset"
+    ],
+    [
+     "house-arch.webp",
+     "How tables and images are combined"
+    ]
+   ],
+   "show": true,
+   "pinned": false
+  },
+  {
+   "id": "investment-platform",
+   "category": "data",
+   "title": "Investment intelligence platform",
+   "tagline": "Twenty-one years of NIFTY-50 history turned into readable risk.",
+   "when": "June 2026",
+   "what": "A dashboard for exploring Indian equities: forecasting, risk measures, unusual-event detection and sample portfolios for three risk levels.",
+   "why_different": "Every figure comes with a plain-language explanation, so it is useful to someone who is not a quant.",
+   "result": "Analyses 235,192 trading records across 65 stocks and 13 sectors.",
+   "stat_value": "235K",
+   "stat_label": "trading records",
+   "features": [
+    "ARIMA forecasting with out-of-sample checks",
+    "Risk measures: volatility, Sharpe, Sortino, drawdown, beta",
+    "Anomaly detection for unusual market events",
+    "Portfolios for three risk profiles",
+    "LLM explanations in plain language"
+   ],
+   "tools": [
+    [
+     "Forecasting",
+     "ARIMA (statsmodels)"
+    ],
+    [
+     "LLM",
+     "OpenRouter"
+    ],
+    [
+     "App",
+     "Streamlit, Plotly"
+    ]
+   ],
+   "built_with": [
+    "Antigravity",
+    "Claude"
+   ],
+   "code_link": "https://github.com/Kishore-iitr/Data-Driven-Investment-Intelligence-Platform",
+   "demo_link": "",
+   "demo_label": "",
+   "images": [
+    [
+     "invest-risk.webp",
+     "Risk and return of NIFTY-50 stocks, 2000 to 2021"
+    ]
+   ],
+   "show": true,
+   "pinned": false
+  },
+  {
+   "id": "iv-surface",
+   "category": "data",
+   "title": "Implied volatility surface",
+   "tagline": "Filling the gaps in an options market without inventing wiggles.",
+   "when": "June 2026",
+   "what": "Reconstructs missing implied-volatility values for NIFTY options across strikes and times.",
+   "why_different": "Uses a shape-preserving curve at the edges and simple linear splines in the middle, which avoids the swings that polynomials produce.",
+   "result": "The hybrid had the lowest error of the seven approaches tried, which included regression and earlier spline designs.",
+   "stat_value": "7",
+   "stat_label": "approaches compared",
+   "features": [
+    "Seven approaches compared on the same data",
+    "PCHIP interpolation at the edge strikes",
+    "Linear splines for the middle strikes"
+   ],
+   "tools": [
+    [
+     "Numerics",
+     "SciPy (PCHIP, splines), Pandas"
+    ]
+   ],
+   "built_with": [
+    "Antigravity",
+    "Claude"
+   ],
+   "code_link": "https://github.com/Kishore-iitr/IV_surface_prediction",
+   "demo_link": "",
+   "demo_label": "",
+   "images": [
+    [
+     "iv-smile.webp",
+     "Implied volatility by strike price at one moment"
+    ]
+   ],
+   "show": true,
+   "pinned": false
+  },
+  {
+   "id": "netflix",
+   "category": "data",
+   "title": "Netflix recommendation system",
+   "tagline": "Compare five recommenders on the Netflix Prize data, and ask why.",
+   "when": "June 2026",
+   "what": "An interactive lab for training and comparing recommendation models on the Netflix Prize dataset.",
+   "why_different": "Choose the data size, split and models yourself. It also handles brand-new users and explains its suggestions in words.",
+   "result": "Deployed app with SVD, nearest neighbours, ALS, XGBoost and random forest, scored on RMSE and MAP@10.",
+   "stat_value": "5",
+   "stat_label": "models compared",
+   "features": [
+    "Five models trained side by side",
+    "Optuna tuning for SVD",
+    "Recommendations for new users",
+    "LLM explanations of each recommendation"
+   ],
+   "tools": [
+    [
+     "Recommenders",
+     "Surprise SVD, KNN, ALS, XGBoost"
+    ],
+    [
+     "Tuning",
+     "Optuna"
+    ],
+    [
+     "LLM",
+     "OpenRouter"
+    ],
+    [
+     "App",
+     "Streamlit"
+    ]
+   ],
+   "built_with": [
+    "Antigravity",
+    "Claude"
+   ],
+   "code_link": "https://github.com/Kishore-iitr/Netflix_recommendation_platform",
+   "demo_link": "https://netflixrecommendationplatformbest.streamlit.app/",
+   "demo_label": "Live app (may take a minute to wake)",
+   "images": [
+    [
+     "netflix.svg",
+     "Illustration: a sparse ratings matrix with unknowns to predict"
+    ]
+   ],
+   "show": true,
+   "pinned": false
+  },
+  {
+   "id": "ocr",
+   "category": "data",
+   "title": "Three ways to read a messy page",
+   "tagline": "Classical OCR, deep learning and a vision model on the same images.",
+   "when": "September 2026",
+   "what": "Runs Tesseract, EasyOCR and a vision-language model on the same degraded invoice and handwriting samples, and scores them the same way.",
+   "why_different": "Careful clean-up (denoise, deskew, threshold) gives the free offline tool its best chance, so the comparison is fair.",
+   "result": "On three test images the vision model read every word. Tesseract managed 79% on the invoice and 27% on messy handwriting.",
+   "stat_value": "3",
+   "stat_label": "methods compared",
+   "features": [
+    "Preprocessing: grayscale, upscaling, denoising, deskewing, thresholding",
+    "Same word-level score for every method",
+    "Printed and handwritten test images"
+   ],
+   "tools": [
+    [
+     "OCR",
+     "Tesseract, EasyOCR"
+    ],
+    [
+     "Vision-language model",
+     "Qwen2.5-VL via OpenRouter"
+    ],
+    [
+     "Imaging",
+     "OpenCV"
+    ]
+   ],
+   "built_with": [
+    "Antigravity",
+    "Claude"
+   ],
+   "code_link": "https://github.com/Kishore-iitr/A-simple-OCR-Pipeline",
+   "demo_link": "",
+   "demo_label": "",
+   "images": [
+    [
+     "ocr.webp",
+     "The degraded invoice used as a test image"
+    ]
+   ],
+   "show": true,
+   "pinned": false
+  },
+  {
+   "id": "stars",
+   "category": "data",
+   "title": "Star classification",
+   "tagline": "Enter a star's temperature and brightness, and find out what it is.",
+   "when": "March 2025",
+   "what": "Classifies stars into types from temperature, luminosity, radius, magnitude and colour.",
+   "why_different": "Physics and machine learning in one small app, with sliders that let anyone explore the result.",
+   "result": "Complete project from data analysis to an interactive web app.",
+   "stat_value": "",
+   "stat_label": "",
+   "features": [
+    "Exploratory analysis of stellar properties",
+    "Several classifiers compared",
+    "Interactive prediction app"
+   ],
+   "tools": [
+    [
+     "Models",
+     "scikit-learn"
+    ],
+    [
+     "App",
+     "Streamlit"
+    ]
+   ],
+   "built_with": [
+    "Antigravity",
+    "Claude"
+   ],
+   "code_link": "https://github.com/Kishore-iitr/Star-Classification",
+   "demo_link": "",
+   "demo_label": "",
+   "images": [
+    [
+     "stars.svg",
+     "Illustration: stars by temperature and luminosity"
+    ]
+   ],
+   "show": true,
+   "pinned": false
+  },
+  {
+   "id": "needle",
+   "category": "embedded",
+   "title": "Magnetic needle steering firmware",
+   "tagline": "Arduino code that steers a flexible needle with two electromagnets.",
+   "when": "March–May 2025",
+   "what": "The control software for a minimally invasive surgery prototype, built in a team of three. Arduino firmware switches two electromagnets to bend the needle while driving a stepper motor that advances it.",
+   "why_different": "Stepping and magnet switching run in one timed loop, tuned down to microsecond delays so deflection and travel stay in step.",
+   "result": "Controlled deflection in both directions, supported by a MATLAB simulation of the magnetic field and needle path.",
+   "stat_value": "",
+   "stat_label": "",
+   "features": [
+    "Arduino control loop synchronising stepper steps and magnet switching",
+    "Stepper control through a DRV8825 driver",
+    "PID control for steering accuracy",
+    "MATLAB simulation of field and trajectory"
+   ],
+   "tools": [
+    [
+     "Firmware",
+     "Arduino C++"
+    ],
+    [
+     "Control",
+     "PID"
+    ],
+    [
+     "Simulation",
+     "MATLAB"
+    ]
+   ],
+   "built_with": [
+    "Antigravity",
+    "Claude"
+   ],
+   "code_link": "",
+   "demo_link": "",
+   "demo_label": "",
+   "images": [
+    [
+     "needle-circuit.webp",
+     "Wiring of the controller, driver and electromagnets"
+    ],
+    [
+     "needle-rig.webp",
+     "The prototype the firmware runs"
+    ],
+    [
+     "needle-test.webp",
+     "Deflection test on the bench"
+    ]
+   ],
+   "show": true,
+   "pinned": false
+  },
+  {
+   "id": "isdc",
+   "category": "embedded",
+   "title": "Mars-mission drone software",
+   "tagline": "Software for a drone that placed eighth in the world.",
+   "when": "ISDC 2025",
+   "what": "Software work for AirSoc IIT Roorkee’s multi-purpose drone at the International Space Drone Challenge, including onboard ESP32 code and analysis of flight and sensor data.",
+   "why_different": "One aircraft and one software stack built to handle several mission tasks.",
+   "result": "Global Rank 8 among more than 100 international teams.",
+   "stat_value": "8th",
+   "stat_label": "of 100+ teams worldwide",
+   "features": [
+    "Onboard ESP32 code",
+    "Flight and sensor data analysis reports"
+   ],
+   "tools": [
+    [
+     "Onboard code",
+     "ESP32 (Arduino)"
+    ],
+    [
+     "Analysis",
+     "Python"
+    ]
+   ],
+   "built_with": [
+    "Antigravity",
+    "Claude"
+   ],
+   "code_link": "",
+   "demo_link": "",
+   "demo_label": "",
+   "images": [
+    [
+     "isdc.svg",
+     "Illustration: a quadcopter over Mars"
+    ]
+   ],
+   "show": true,
+   "pinned": false
+  },
+  {
+   "id": "chessbot",
+   "category": "embedded",
+   "title": "ChessBot",
+   "tagline": "Software that sees the board, chooses a move and drives a robot arm to play it.",
+   "when": "May 2026",
+   "what": "Python control software for a physical chess opponent. Computer vision detects your move, Stockfish chooses a reply, and inverse kinematics turns it into servo angles sent to an Arduino.",
+   "why_different": "Vision, game engine and motion control run in one loop, with a separate grip routine for taller pieces such as knights.",
+   "result": "Plays full games against a person on a real board.",
+   "stat_value": "",
+   "stat_label": "",
+   "features": [
+    "Move detection by comparing camera frames",
+    "Stockfish through the UCI interface (python-chess)",
+    "Inverse kinematics from square name to joint angles",
+    "Serial protocol to the Arduino servo controller",
+    "Calibration tool and manual keyboard control"
+   ],
+   "tools": [
+    [
+     "Vision",
+     "OpenCV"
+    ],
+    [
+     "Chess engine",
+     "Stockfish 15, python-chess"
+    ],
+    [
+     "Motion",
+     "Inverse kinematics in Python"
+    ],
+    [
+     "Firmware link",
+     "Arduino over serial"
+    ]
+   ],
+   "built_with": [
+    "Antigravity",
+    "Claude"
+   ],
+   "code_link": "https://github.com/Kishore-iitr/ChessBot-V2",
+   "demo_link": "",
+   "demo_label": "",
+   "images": [
+    [
+     "chessbot.svg",
+     "Illustration: the arm reaching over the board"
+    ]
+   ],
+   "show": true,
+   "pinned": false
+  },
+  {
+   "id": "raman",
+   "category": "embedded",
+   "title": "Raman spectroscopy software",
+   "tagline": "Acquisition and analysis software that classifies diamonds from their spectra.",
+   "when": "Research internship, Dec 2025 – Jan 2026",
+   "what": "Research internship at Titan Company. I wrote the software that captures spectra and images in sync with the instruments, then cleans, analyses and classifies them.",
+   "why_different": "One program controls capture and runs the analysis, so every measurement is processed the moment it is taken.",
+   "result": "95% classification accuracy, with synchronised data capture at 10 Hz.",
+   "stat_value": "95%",
+   "stat_label": "classification accuracy",
+   "features": [
+    "Synchronised capture from spectrometer and camera at 10 Hz",
+    "Microcontroller control code for the instrument",
+    "Spectral preprocessing and peak analysis",
+    "Classification and visualisation tools"
+   ],
+   "tools": [
+    [
+     "Device code",
+     "ESP32, Arduino"
+    ],
+    [
+     "Analysis",
+     "Python signal processing"
+    ],
+    [
+     "Classification",
+     "Machine learning"
+    ]
+   ],
+   "built_with": [
+    "Antigravity",
+    "Claude"
+   ],
+   "code_link": "",
+   "demo_link": "",
+   "demo_label": "",
+   "images": [
+    [
+     "raman.svg",
+     "Illustration: a spectrum with diamond's 1332 cm⁻¹ line"
+    ]
+   ],
+   "show": true,
+   "pinned": false
+  },
+  {
+   "id": "fpga-maze",
+   "category": "embedded",
+   "title": "FPGA maze solver",
+   "tagline": "Depth-first search written as hardware logic.",
+   "when": "AirSoc, IIT Roorkee",
+   "what": "An autonomous maze solver whose search, backtracking and state handling are written in Verilog.",
+   "why_different": "The search is described in Verilog, so it runs as parallel logic instead of one instruction at a time.",
+   "result": "Explores the maze, backtracks from dead ends and finds a path in real time.",
+   "stat_value": "",
+   "stat_label": "",
+   "features": [
+    "Depth-first search as a state machine",
+    "Backtracking with stored state",
+    "Real-time path discovery"
+   ],
+   "tools": [
+    [
+     "Hardware description",
+     "Verilog"
+    ],
+    [
+     "Algorithm",
+     "Depth-first search"
+    ]
+   ],
+   "built_with": [
+    "Antigravity",
+    "Claude"
+   ],
+   "code_link": "",
+   "demo_link": "",
+   "demo_label": "",
+   "images": [
+    [
+     "fpga.svg",
+     "Illustration: a maze solved by depth-first search"
+    ]
+   ],
+   "show": true,
+   "pinned": false
+  },
+  {
+   "id": "ground-control",
+   "category": "embedded",
+   "title": "Drone ground control station",
+   "tagline": "Everything the drone knows, live on one screen.",
+   "when": "Dec 2025 – Jan 2026",
+   "what": "Ground control software that connects to a drone over MAVLink, shows live telemetry and logs every flight.",
+   "why_different": "Written from scratch in Python, so the team can add what each experiment needs instead of adapting a fixed tool.",
+   "result": "End-to-end link from flight controller to screen to log, covering motion, GPS, altitude and battery data.",
+   "stat_value": "",
+   "stat_label": "",
+   "features": [
+    "MAVLink telemetry connection",
+    "Live GUI for IMU, GPS, altitude and battery",
+    "Flight logging for later analysis"
+   ],
+   "tools": [
+    [
+     "Protocol",
+     "MAVLink"
+    ],
+    [
+     "Software",
+     "Python GUI"
+    ],
+    [
+     "Hardware it talks to",
+     "Pixhawk"
+    ]
+   ],
+   "built_with": [
+    "Antigravity",
+    "Claude"
+   ],
+   "code_link": "",
+   "demo_link": "",
+   "demo_label": "",
+   "images": [
+    [
+     "gcs.svg",
+     "Illustration: a telemetry screen"
+    ]
+   ],
+   "show": true,
+   "pinned": false
+  },
+  {
+   "id": "line-following",
+   "category": "embedded",
+   "title": "Vision-guided drone navigation",
+   "tagline": "Code that keeps a drone on a painted line using only its camera.",
+   "when": "2026",
+   "what": "A ROS node that finds a line in the camera feed, measures the drift from its midpoint and sends course corrections. Built and tested in Gazebo, with a Raspberry Pi version.",
+   "why_different": "Follows a path with a camera alone, so it does not depend on GPS.",
+   "result": "Closed loop from camera to flight command working in simulation. Testing showed a limit on turns sharper than 45 degrees, traced to controller tuning and image delay.",
+   "stat_value": "",
+   "stat_label": "",
+   "features": [
+    "OpenCV line detection and midpoint tracking",
+    "Drift-to-command controller",
+    "Commands sent through PyMAVLink",
+    "Gazebo simulation world"
+   ],
+   "tools": [
+    [
+     "Robotics middleware",
+     "ROS"
+    ],
+    [
+     "Simulation",
+     "Gazebo"
+    ],
+    [
+     "Vision",
+     "OpenCV"
+    ],
+    [
+     "Flight commands",
+     "PyMAVLink"
+    ]
+   ],
+   "built_with": [
+    "Antigravity",
+    "Claude"
+   ],
+   "code_link": "",
+   "demo_link": "",
+   "demo_label": "",
+   "images": [
+    [
+     "linefollow.svg",
+     "Illustration: measuring drift from the line"
+    ]
+   ],
+   "show": true,
+   "pinned": false
+  },
+  {
+   "id": "robot-arm",
+   "category": "embedded",
+   "title": "3-DOF robot arm simulator",
+   "tagline": "Click a point and watch the arm work out how to reach it.",
+   "when": "June 2025",
+   "what": "An interactive simulator for a three-joint planar robot arm.",
+   "why_different": "Solves the joint angles directly in closed form, so the arm responds as soon as you click.",
+   "result": "Live animation with goal tracking, a drawn path and reach limits.",
+   "stat_value": "",
+   "stat_label": "",
+   "features": [
+    "Closed-form inverse kinematics",
+    "Proportional joint control",
+    "Click-to-set goals and path trace"
+   ],
+   "tools": [
+    [
+     "Software",
+     "Python, NumPy, Matplotlib"
+    ]
+   ],
+   "built_with": [
+    "Antigravity",
+    "Claude"
+   ],
+   "code_link": "https://github.com/Kishore-iitr/3-DOF-planar-robot-simulation",
+   "demo_link": "",
+   "demo_label": "",
+   "images": [
+    [
+     "arm.webp",
+     "Poses plotted from the simulator's own inverse-kinematics solver"
+    ]
+   ],
+   "show": true,
+   "pinned": false
+  },
+  {
+   "id": "classroom-vision",
+   "category": "embedded",
+   "title": "Classroom face recognition",
+   "tagline": "Recognises who is in the room from a webcam or a small ESP32 camera.",
+   "when": "November 2026",
+   "what": "Software that detects, counts and identifies students in a live classroom feed, using a few reference photos of each person.",
+   "why_different": "Runs on an ordinary CPU and accepts video from a low-cost wireless ESP32 camera.",
+   "result": "Works on live webcam, ESP32 stream and recorded video, and labels unknown faces as unknown.",
+   "stat_value": "",
+   "stat_label": "",
+   "features": [
+    "Face embeddings compared with reference photos",
+    "Reads frames from an ESP32 camera over HTTP",
+    "Face counting in recorded video",
+    "CPU-only inference"
+   ],
+   "tools": [
+    [
+     "Recognition",
+     "InsightFace"
+    ],
+    [
+     "Detection",
+     "YuNet (OpenCV)"
+    ],
+    [
+     "Runtime",
+     "ONNX Runtime"
+    ],
+    [
+     "Camera",
+     "ESP32-CAM stream"
+    ]
+   ],
+   "built_with": [
+    "Antigravity",
+    "Claude"
+   ],
+   "code_link": "",
+   "demo_link": "",
+   "demo_label": "",
+   "images": [
+    [
+     "classroom.svg",
+     "Illustration: faces marked as known or unknown"
+    ]
+   ],
+   "show": true,
+   "pinned": false
+  },
+  {
+   "id": "wifi-plane",
+   "category": "embedded",
+   "title": "WiFi-controlled plane",
+   "tagline": "ESP32 firmware that lets a phone fly a model aircraft.",
+   "when": "March 2025",
+   "what": "Firmware for a fixed-wing aircraft that steers by running its two motors at different speeds, controlled over WiFi.",
+   "why_different": "Flies from a smartphone through a custom WiFi interface, so it needs no separate radio transmitter.",
+   "result": "Real-time control between phone and aircraft.",
+   "stat_value": "",
+   "stat_label": "",
+   "features": [
+    "Custom WiFi control interface",
+    "Differential-thrust steering"
+   ],
+   "tools": [
+    [
+     "Firmware",
+     "ESP32"
+    ]
+   ],
+   "built_with": [
+    "Antigravity",
+    "Claude"
+   ],
+   "code_link": "",
+   "demo_link": "",
+   "demo_label": "",
+   "images": [
+    [
+     "plane.svg",
+     "Illustration: twin motors and a wireless link"
+    ]
+   ],
+   "show": true,
+   "pinned": false
+  },
+  {
+   "id": "digital-piano",
+   "category": "embedded",
+   "title": "Digital piano",
+   "tagline": "An electronic instrument, from design to working build.",
+   "when": "Oct–Nov 2025",
+   "what": "Design and implementation of a digital piano system, a course project in the Department of Physics at IIT Roorkee.",
+   "why_different": "ADD THE SOFTWARE DETAILS, THEN SET show TO yes.",
+   "result": "Completed, and verified by the course faculty.",
+   "stat_value": "",
+   "stat_label": "",
+   "features": [],
+   "tools": [
+    [
+     "Area",
+     "Digital electronics"
+    ]
+   ],
+   "built_with": [
+    "Antigravity",
+    "Claude"
+   ],
+   "code_link": "",
+   "demo_link": "",
+   "demo_label": "",
+   "images": [
+    [
+     "piano.svg",
+     "Illustration: keys and the waveform of a chord"
+    ]
+   ],
+   "show": false,
+   "pinned": false
+  }
+ ]
+}

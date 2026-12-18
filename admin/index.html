@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Portfolio admin</title>
+  <link rel="icon" href="../img/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <!-- sign in -->
+  <main id="login" class="login">
+    <h1>Portfolio admin</h1>
+    <p>Sign in with a GitHub access token that can write to the <b>portfolio</b> repository. Only you have one, so only you can save changes.</p>
+    <form id="login-form">
+      <label for="token">GitHub access token</label>
+      <input id="token" type="password" autocomplete="current-password" spellcheck="false" required>
+      <label class="check"><input type="checkbox" id="remember"> Keep me signed in on this device</label>
+      <button type="submit">Sign in</button>
+      <p class="msg" id="login-msg" role="alert"></p>
+    </form>
+    <details>
+      <summary>How do I get a token?</summary>
+      <ol>
+        <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a>.</li>
+        <li>Name it “Portfolio admin” and pick an expiry date.</li>
+        <li>Under Repository access choose <b>Only select repositories</b>, then <b>portfolio</b>.</li>
+        <li>Under Permissions, Repository permissions, set <b>Contents</b> to <b>Read and write</b>.</li>
+        <li>Choose Generate token, copy it and paste it above. GitHub shows it only once, so keep it in your password manager.</li>
+      </ol>
+      <p>The token stays in this browser. It is sent only to GitHub.</p>
+    </details>
+  </main>
+
+  <!-- editor -->
+  <div id="app" class="app" hidden>
+    <header class="bar">
+      <b>Portfolio admin</b>
+      <span id="status" class="status" aria-live="polite"></span>
+      <span class="grow"></span>
+      <button type="button" id="preview" class="ghost">Preview</button>
+      <button type="button" id="publish">Publish</button>
+      <a href="../" target="_blank" class="ghost">Live site</a>
+      <button type="button" id="logout" class="ghost">Sign out</button>
+    </header>
+    <div class="body">
+      <nav class="side">
+        <div class="tabs" role="tablist">
+          <button type="button" role="tab" data-tab="projects" aria-selected="true">Projects</button>
+          <button type="button" role="tab" data-tab="profile">Profile</button>
+          <button type="button" role="tab" data-tab="categories">Categories</button>
+        </div>
+        <div id="side-projects">
+          <input type="search" id="search" placeholder="Search projects" aria-label="Search projects">
+          <button type="button" id="add" class="add">+ New project</button>
+          <ul id="list" class="list"></ul>
+        </div>
+      </nav>
+      <main class="editor" id="editor"></main>
+    </div>
+  </div>
+  <script src="admin.js"></script>
+</body>
+</html>
